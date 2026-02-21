@@ -1,0 +1,635 @@
+{
+  "info": {
+    "_postman_id": "c73a2198-1274-4d9a-813d-91e668bf090b",
+    "name": "GestorOpiniones",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48697243",
+    "_collection_link": "https://go.postman.co/collection/48697243-c73a2198-1274-4d9a-813d-91e668bf090b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "AuthService",
+      "item": [
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.json().token) {",
+                  "    pm.environment.set('authToken', pm.response.json().token);",
+                  "    pm.environment.set('userId', pm.response.json().user.id);",
+                  "    pm.environment.set('userEmail', pm.response.json().user.email);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Wilson",
+                  "type": "text"
+                },
+                {
+                  "key": "surname",
+                  "value": "Florian",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "wflorian",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "wflorian-2024392@kinal.edu.gt",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "coins123",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "12345678",
+                  "type": "text"
+                },
+                {
+                  "key": "profilePicture",
+                  "type": "file",
+                  "src": "/C:/Users/fmwil/Downloads/Captura de pantalla 2026-02-13 213352.png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{authDotNetUrl}}/api/v1/auth/register",
+              "host": [
+                "{{authDotNetUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.json().token) {",
+                  "    pm.environment.set('authToken', pm.response.json().token);",
+                  "    pm.environment.set('userId', pm.response.json().userDetails.id);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"emailOrUsername\": \"wflorian\",\n    \"password\": \"coins123\"\n}"
+            },
+            "url": {
+              "raw": "{{authDotNetUrl}}/api/v1/auth/login",
+              "host": [
+                "{{authDotNetUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"token\": \"sicJEUL9lV7Vm5gATj6JuBJW1tszxLG_v-umtbUkmFw\"\n}"
+            },
+            "url": {
+              "raw": "{{authDotNetUrl}}/api/v1/auth/verify-email",
+              "host": [
+                "{{authDotNetUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "verify-email"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Resend Verification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{authDotNetUrl}}/api/v1/auth/resend-verification",
+              "host": [
+                "{{authDotNetUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "resend-verification"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{authDotNetUrl}}/api/v1/auth/forgot-password",
+              "host": [
+                "{{authDotNetUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "forgot-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"token\": \"{{passwordResetToken}}\",\n    \"newPassword\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{authDotNetUrl}}/api/v1/auth/reset-password",
+              "host": [
+                "{{authDotNetUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "reset-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfUGdRRjd3ZGMyVHU3IiwianRpIjoiYjc5ZWYwMGEtZThhNi00NjMwLWE3N2UtNmI2MjJiMWY0NzExIiwiaWF0IjoxNzY0MTA3NTcxLCJyb2xlIjoiVVNFUl9ST0xFIiwiZXhwIjoxNzY0MTA5MzcxLCJpc3MiOiJBdXRoU2VydmljZSIsImF1ZCI6IkF1dGhTZXJ2aWNlIn0.u9XljRE9bFKA-2bX22riOjBmljvgQRlTpFR-3_rEq5Q",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{authDotNetUrl}}/api/v1/auth/profile",
+              "host": [
+                "{{authDotNetUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "crear post",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTljeXZaWGNhNmYyIiwianRpIjoiMmM3NWM3NDAtZWRkNS00ODNjLTk4NjItNmQxMjg1YjljZjdhIiwiaWF0IjoxNzcxMzk0NTIyLCJleHAiOjE3NzEzOTYzMjIsImlzcyI6IkF1dGhTZXJ2aWNlIiwiYXVkIjoiQXV0aFNlcnZpY2UifQ.xjBGqMH1WHDOhHf8FjLG9S3MgekzU1nAeb_i7KZa3K0",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"\",\r\n    \"category\": \"\",\r\n    \"text\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{GestorOpinionesURL}}/api/v1/gestor-opiniones/posts/",
+          "host": [
+            "{{GestorOpinionesURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "gestor-opiniones",
+            "posts",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get posts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{GestorOpinionesURL}}/api/v1/gestor-opiniones/posts/",
+          "host": [
+            "{{GestorOpinionesURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "gestor-opiniones",
+            "posts",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get my posts",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTljeXZaWGNhNmYyIiwianRpIjoiZDNmMDUzM2ItZjEyMy00YTYwLTkwZjktZDYwMDEwMzZlOWRmIiwiaWF0IjoxNzcxMzk3NTk2LCJleHAiOjE3NzEzOTkzOTYsImlzcyI6IkF1dGhTZXJ2aWNlIiwiYXVkIjoiQXV0aFNlcnZpY2UifQ.rbrCeHHfssqixpeaqtefmDhpgGSmoo3rV7l77dqX3Zs",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{GestorOpinionesURL}}/api/v1/gestor-opiniones/posts/my-posts",
+          "host": [
+            "{{GestorOpinionesURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "gestor-opiniones",
+            "posts",
+            "my-posts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get posts by idUser",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{GestorOpinionesURL}}/api/v1/gestor-opiniones/posts/{{idUser}}",
+          "host": [
+            "{{GestorOpinionesURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "gestor-opiniones",
+            "posts",
+            "{{idUser}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "editar post",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTljeXZaWGNhNmYyIiwianRpIjoiMmM3NWM3NDAtZWRkNS00ODNjLTk4NjItNmQxMjg1YjljZjdhIiwiaWF0IjoxNzcxMzk0NTIyLCJleHAiOjE3NzEzOTYzMjIsImlzcyI6IkF1dGhTZXJ2aWNlIiwiYXVkIjoiQXV0aFNlcnZpY2UifQ.xjBGqMH1WHDOhHf8FjLG9S3MgekzU1nAeb_i7KZa3K0",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"\",\r\n    \"category\": \"\",\r\n    \"text\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{GestorOpinionesURL}}/api/v1/gestor-opiniones/posts/{{idPost}}",
+          "host": [
+            "{{GestorOpinionesURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "gestor-opiniones",
+            "posts",
+            "{{idPost}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "eliminar post",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTljeXZaWGNhNmYyIiwianRpIjoiMmM3NWM3NDAtZWRkNS00ODNjLTk4NjItNmQxMjg1YjljZjdhIiwiaWF0IjoxNzcxMzk0NTIyLCJleHAiOjE3NzEzOTYzMjIsImlzcyI6IkF1dGhTZXJ2aWNlIiwiYXVkIjoiQXV0aFNlcnZpY2UifQ.xjBGqMH1WHDOhHf8FjLG9S3MgekzU1nAeb_i7KZa3K0",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{GestorOpinionesURL}}/api/v1/gestor-opiniones/posts/{{idPost}}",
+          "host": [
+            "{{GestorOpinionesURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "gestor-opiniones",
+            "posts",
+            "{{idPost}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "crear comment",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTljeXZaWGNhNmYyIiwianRpIjoiZDNmMDUzM2ItZjEyMy00YTYwLTkwZjktZDYwMDEwMzZlOWRmIiwiaWF0IjoxNzcxMzk3NTk2LCJleHAiOjE3NzEzOTkzOTYsImlzcyI6IkF1dGhTZXJ2aWNlIiwiYXVkIjoiQXV0aFNlcnZpY2UifQ.rbrCeHHfssqixpeaqtefmDhpgGSmoo3rV7l77dqX3Zs",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"text\": \"\",\r\n    \"postId\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{GestorOpinionesURL}}/api/v1/gestor-opiniones/comments/",
+          "host": [
+            "{{GestorOpinionesURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "gestor-opiniones",
+            "comments",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get my comments",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTljeXZaWGNhNmYyIiwianRpIjoiZDNmMDUzM2ItZjEyMy00YTYwLTkwZjktZDYwMDEwMzZlOWRmIiwiaWF0IjoxNzcxMzk3NTk2LCJleHAiOjE3NzEzOTkzOTYsImlzcyI6IkF1dGhTZXJ2aWNlIiwiYXVkIjoiQXV0aFNlcnZpY2UifQ.rbrCeHHfssqixpeaqtefmDhpgGSmoo3rV7l77dqX3Zs",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{GestorOpinionesURL}}/api/v1/gestor-opiniones/comments/my-comments",
+          "host": [
+            "{{GestorOpinionesURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "gestor-opiniones",
+            "comments",
+            "my-comments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get comments by idPost",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{GestorOpinionesURL}}/api/v1/gestor-opiniones/comments/{{idPost}}",
+          "host": [
+            "{{GestorOpinionesURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "gestor-opiniones",
+            "comments",
+            "{{idPost}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "editar comment",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"text\": \"\",\r\n    \"postId\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{GestorOpinionesURL}}/api/v1/gestor-opiniones/comments/{{idComment}}",
+          "host": [
+            "{{GestorOpinionesURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "gestor-opiniones",
+            "comments",
+            "{{idComment}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "eliminar comment",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTljeXZaWGNhNmYyIiwianRpIjoiMmM3NWM3NDAtZWRkNS00ODNjLTk4NjItNmQxMjg1YjljZjdhIiwiaWF0IjoxNzcxMzk0NTIyLCJleHAiOjE3NzEzOTYzMjIsImlzcyI6IkF1dGhTZXJ2aWNlIiwiYXVkIjoiQXV0aFNlcnZpY2UifQ.xjBGqMH1WHDOhHf8FjLG9S3MgekzU1nAeb_i7KZa3K0",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{GestorOpinionesURL}}/api/v1/gestor-opiniones/comments/{{idComment}}",
+          "host": [
+            "{{GestorOpinionesURL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "gestor-opiniones",
+            "comments",
+            "{{idComment}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
